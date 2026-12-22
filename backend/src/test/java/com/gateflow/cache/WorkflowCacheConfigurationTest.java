@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.*;
 import io.lettuce.core.ClientOptions;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisProperties;
 import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
 
 import java.time.Duration;
@@ -13,7 +13,7 @@ import java.time.Duration;
 class WorkflowCacheConfigurationTest {
     @Test
     void clientOptionsPreserveConfiguredTimeoutsAndBoundQueues() {
-        var props = new RedisProperties();
+        var props = new DataRedisProperties();
         props.setConnectTimeout(Duration.ofMillis(120));
         props.setTimeout(Duration.ofMillis(180));
         var builder = LettuceClientConfiguration.builder();
@@ -39,7 +39,7 @@ class WorkflowCacheConfigurationTest {
 
     @Test
     void absentOptionalBootDurationsStillHaveShortFallbacks() {
-        var props = new RedisProperties();
+        var props = new DataRedisProperties();
         props.setConnectTimeout(null);
         props.setTimeout(null);
         var builder = LettuceClientConfiguration.builder();

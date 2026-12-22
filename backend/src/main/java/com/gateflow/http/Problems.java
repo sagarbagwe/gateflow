@@ -16,6 +16,7 @@ public class Problems {
     public Problems(ObjectMapper mapper) { this.mapper = mapper; }
     public ProblemDetail create(HttpServletRequest request, HttpStatus status, String code, String detail) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
+        problem.setType(URI.create("about:blank"));
         problem.setInstance(URI.create(request.getRequestURI()));
         problem.setProperty("code", code);
         problem.setProperty("requestId", request.getAttribute(RequestIdFilter.ATTRIBUTE));

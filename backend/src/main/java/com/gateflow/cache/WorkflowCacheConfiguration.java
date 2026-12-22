@@ -2,7 +2,7 @@ package com.gateflow.cache;
 
 import io.lettuce.core.*;
 
-import org.springframework.boot.autoconfigure.data.redis.*;
+import org.springframework.boot.data.redis.autoconfigure.*;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.*;
 
@@ -14,7 +14,7 @@ import java.util.Optional;
 public class WorkflowCacheConfiguration {
     @Bean
     LettuceClientConfigurationBuilderCustomizer cacheRedisClientOptions(
-            RedisProperties properties) {
+            DataRedisProperties properties) {
         // Preserve explicit Boot timeouts while bounding queues and rejecting offline replay.
         var connect =
                 Optional.ofNullable(properties.getConnectTimeout()).orElse(Duration.ofMillis(200));
