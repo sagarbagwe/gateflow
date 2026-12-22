@@ -16,6 +16,10 @@ and evidence. The hosted demo was redeployed successfully, but repository harden
 and a healthy demo are not production certification; environment, recovery, email,
 onboarding and representative-capacity gates remain.
 
+The [post-merge checks for #25](docs/verification/post-merge-release.md)
+record a mobile audit display issue and a difference between readiness and
+aggregate health. The deployed revisions were unverified at the time.
+
 ## Problem
 
 Purchase, software-access, and policy-exception approvals often disappear into
