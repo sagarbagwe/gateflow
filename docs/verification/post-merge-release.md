@@ -1,4 +1,6 @@
-# Post-merge release verification
+# Post-merge release verification for #25
+
+This snapshot describes the October 2026 review. Check the current deployment before making release decisions.
 
 ## Reviewed source and CI snapshot
 
@@ -48,7 +50,7 @@ must confirm Vercel and Railway source SHAs before claiming revision parity.
 
 ## Release decision and next actions
 
-**Not production-certified.** Backend aggregate health is a current blocker even though
+**Not production-certified.** Backend aggregate health blocked release during this review even though
 the login page and selected API responses work. Public health details are intentionally
 limited; do not guess whether PostgreSQL, Redis, RabbitMQ, SMTP or another indicator
 caused DOWN, disable checks to hide failure, or change secrets blindly.

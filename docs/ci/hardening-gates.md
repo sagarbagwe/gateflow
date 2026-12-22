@@ -6,8 +6,7 @@ CodeQL also has a weekly schedule. The `*.pending.yml` files are historical prop
 not the authoritative active workflow configuration. Earlier MCP workflow-write 403s
 record a historical installation limitation, not a current pipeline blocker.
 
-The installed CI includes:
-The proposed extension adds:
+The installed workflows run these checks.
 
 1. SHA-pinned supported Actions and read-only repository token permissions.
 2. Frontend mocked browser regression coverage and all-dependency HIGH/CRITICAL npm audit.
